@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love you folety for ever</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,700;1,800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fff8f7;
+      --bg-2: #fff1f3;
+      --paper: rgba(255, 255, 255, 0.78);
+      --accent: #b0003a;
+      --accent-dark: #8a002d;
+      --rose: #e9b6c4;
+      --text: #4f3d42;
+      --muted: #8a6a73;
+      --shadow: 0 18px 50px rgba(107, 31, 55, 0.12);
+      --radius: 24px;
+
+      /* غيّر رابط الصورة دي لصورة بوكيه PNG شفافة لو عندك */
+      --bouquet-url: url("https://pngimg.com/uploads/bouquet/bouquet_PNG63.png");
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(233, 182, 196, 0.35), transparent 32%),
+        linear-gradient(180deg, #fffaf9 0%, var(--bg) 100%);
+      color: var(--text);
+      font-family: "Lato", sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 12% 25%, rgba(176, 0, 58, 0.07) 0 1px, transparent 2px),
+        radial-gradient(circle at 84% 17%, rgba(176, 0, 58, 0.07) 0 1px, transparent 2px),
+        radial-gradient(circle at 72% 82%, rgba(176, 0, 58, 0.05) 0 1px, transparent 2px);
+      background-size: 180px 180px;
+      opacity: 0.8;
+      z-index: -1;
+    }
+
+    .container {
+      width: min(1280px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 88px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      background: rgba(255, 248, 247, 0.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(176, 0, 58, 0.08);
+      transition: height 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    header.scrolled {
+      height: 72px;
+      box-shadow: 0 10px 30px rgba(110, 34, 58, 0.08);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .logo {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.5vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+
+    nav a {
+      position: relative;
+      color: #3f3538;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      padding: 8px 0;
+      transition: color 0.25s ease;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      transform: scaleX(0);
+      transform-origin: right;
+      background: var(--accent);
+      transition: transform 0.25s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--accent);
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--accent);
+      font-size: 1.55rem;
+    }
+
+    .mobile-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(176, 0, 58, 0.08);
+      color: var(--accent);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    section {
+      position: relative;
+      padding: 110px 0;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding-top: 140px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: min(900px, 100%);
+    }
+
+    .eyebrow {
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      margin-bottom: 26px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    h1 {
+      font-size: clamp(3.3rem, 7vw, 6.9rem);
+      margin-bottom: 30px;
+      letter-spacing: -0.05em;
+    }
+
+    h2 {
+      font-size: clamp(2.5rem, 4.2vw, 4.7rem);
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      max-width: 860px;
+      margin: 0 auto;
+      color: #4d3d42;
+      font-size: clamp(1.05rem, 1.55vw, 1.55rem);
+      line-height: 1.75;
+    }
+
+    .btn {
+      position: relative;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 260px;
+      margin-top: 74px;
+      padding: 20px 34px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 900;
+      box-shadow: 0 18px 28px rgba(176, 0, 58, 0.24);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 38px rgba(176, 0, 58, 0.28);
+    }
+
+    .hero-bouquet {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      width: min(430px, 66vw);
+      height: min(560px, 78vw);
+      transform: translate(-50%, -28%);
+      z-index: 1;
+      pointer-events: none;
+      animation: bouquetFloat 5.5s ease-in-out infinite;
+      filter: drop-shadow(0 28px 30px rgba(115, 40, 61, 0.18));
+    }
+
+    .real-bouquet {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 100%;
+      height: 72%;
+      transform: translateX(-50%);
+      background-image: var(--bouquet-url);
+      background-repeat: no-repeat;
+      background-position: center top;
+      background-size: contain;
+      transform-origin: 50% 80%;
+      animation: bouquetSway 4s ease-in-out infinite;
+    }
+
+    .stem-pack {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      width: 55%;
+      height: 47%;
+      transform: translateX(-50%);
+      z-index: -1;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      opacity: 0.78;
+    }
+
+    .stem-pack span {
+      display: block;
+      width: 12px;
+      height: var(--h);
+      border-radius: 999px;
+      background: linear-gradient(90deg, #9abb94, #dbe9d2 45%, #79a06e);
+      transform: rotate(var(--r));
+      box-shadow: inset 0 0 8px rgba(43, 96, 49, 0.25);
+      animation: stemSway 4s ease-in-out infinite;
+    }
+
+    .ribbon {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 160px;
+      height: 44px;
+      transform: translateX(-50%) rotate(-2deg);
+      background: linear-gradient(135deg, #b0003a, #e5a6b7);
+      border-radius: 999px;
+      box-shadow: 0 12px 20px rgba(176, 0, 58, 0.18);
+      opacity: 0.95;
+    }
+
+    .ribbon::before,
+    .ribbon::after {
+      content: "";
+      position: absolute;
+      top: 14px;
+      width: 44px;
+      height: 28px;
+      background: #a00035;
+      z-index: -1;
+    }
+
+    .ribbon::before {
+      left: -28px;
+      border-radius: 30px 0 0 30px;
+      transform: rotate(22deg);
+    }
+
+    .ribbon::after {
+      right: -28px;
+      border-radius: 0 30px 30px 0;
+      transform: rotate(-22deg);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 48px;
+      transform: translateX(-50%);
+      z-index: 3;
+      color: rgba(79, 61, 66, 0.45);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      animation: hint 1.6s ease-in-out infinite;
+    }
+
+    .scroll-hint span {
+      display: block;
+      font-size: 1.6rem;
+      line-height: 1;
+      color: rgba(79, 61, 66, 0.55);
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      width: var(--s);
+      height: calc(var(--s) * 0.72);
+      border-radius: 70% 10% 70% 10%;
+      background:
+        radial-gradient(circle at 28% 34%, rgba(255, 255, 255, 0.75), transparent 30%),
+        linear-gradient(135deg, rgba(255, 201, 214, 0.98), rgba(177, 0, 58, 0.58));
+      opacity: var(--o);
+      transform: translate3d(0, 0, 0) rotate(var(--rot));
+      animation: fall var(--d) linear infinite;
+      animation-delay: var(--delay);
+      filter: blur(0.2px);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-title p {
+      max-width: 680px;
+      margin: 14px auto 0;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 1.06rem;
+    }
+
+    .timeline {
+      position: relative;
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 20px 0;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 2px;
+      height: 100%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, transparent, var(--rose), var(--accent), var(--rose), transparent);
+    }
+
+    .story-card {
+      position: relative;
+      width: calc(50% - 58px);
+      margin: 0 0 64px;
+      padding: 34px 38px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(176, 0, 58, 0.08);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .story-card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .story-card:nth-child(odd) {
+      margin-left: auto;
+    }
+
+    .story-card:nth-child(even) {
+      text-align: left;
+    }
+
+    .story-card h3 {
+      font-size: 1.45rem;
+      font-style: italic;
+      margin-bottom: 14px;
+    }
+
+    .story-card .date {
+      position: absolute;
+      top: 36px;
+      right: 34px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .story-card p {
+      max-width: 620px;
+      padding-right: 120px;
+      line-height: 1.75;
+      font-size: 1.08rem;
+    }
+
+    .story-card:nth-child(even) p {
+      padding-right: 0;
+      padding-left: 0;
+    }
+
+    .dot {
+      position: absolute;
+      top: 40px;
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.1rem;
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.9), 0 12px 22px rgba(176, 0, 58, 0.2);
+    }
+
+    .story-card:nth-child(odd) .dot {
+      left: -84px;
+    }
+
+    .story-card:nth-child(even) .dot {
+      right: -84px;
+      background: #8a5769;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .gallery-card {
+      min-height: 290px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .gallery-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(48, 12, 24, 0.74));
+    }
+
+    .gallery-card span {
+      position: absolute;
+      left: 24px;
+      bottom: 22px;
+      z-index: 2;
+      color: #fff;
+      font-family: "Playfair Display", serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .reason-card {
+      padding: 34px;
+      min-height: 210px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(176, 0, 58, 0.08);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .reason-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .reason-card .icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(176, 0, 58, 0.08);
+      color: var(--accent);
+      font-size: 1.3rem;
+      margin-bottom: 22px;
+    }
+
+    .reason-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .reason-card p {
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .songs {
+      background: var(--accent);
+      color: #fff;
+      padding: 96px 0;
+    }
+
+    .songs::before,
+    .songs::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 24px;
+      background-image: radial-gradient(circle at 12px 12px, var(--bg) 12px, transparent 13px);
+      background-size: 24px 24px;
+    }
+
+    .songs::before {
+      top: -1px;
+    }
+
+    .songs::after {
+      bottom: -1px;
+      transform: rotate(180deg);
+    }
+
+    .songs-inner {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: center;
+      gap: 56px;
+    }
+
+    .record {
+      position: relative;
+      min-height: 420px;
+      border-radius: 18px;
+      overflow: hidden;
+      background-image: linear-gradient(180deg, rgba(78, 0, 26, 0.1), rgba(78, 0, 26, 0.35)), url("https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=85");
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 30px 80px rgba(59, 0, 20, 0.25);
+    }
+
+    .play {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 86px;
+      height: 86px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      font-size: 2rem;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.32);
+    }
+
+    .songs h2 {
+      color: #fff;
+      margin-bottom: 30px;
+    }
+
+    .song-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .song-item {
+      padding: 20px 24px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .song-item:hover {
+      transform: translateX(8px);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .song-item strong {
+      display: block;
+      font-family: "Playfair Display", serif;
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .message {
+      padding-bottom: 80px;
+    }
+
+    .letter {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: clamp(42px, 6vw, 86px);
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(176, 0, 58, 0.08);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .letter h2 {
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      font-style: italic;
+      margin-bottom: 44px;
+    }
+
+    .letter p {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      line-height: 1.65;
+      color: #4f3d42;
+      margin-bottom: 32px;
+    }
+
+    .signature {
+      margin-top: 46px;
+      text-align: right;
+      color: var(--accent);
+      font-family: "Great Vibes", cursive;
+      font-size: 2.7rem;
+    }
+
+    footer {
+      padding: 38px 0 44px;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid rgba(176, 0, 58, 0.08);
+      background: rgba(255, 248, 247, 0.7);
+    }
+
+    footer strong {
+      display: block;
+      margin-bottom: 8px;
+      font-family: "Playfair Display", serif;
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+
+    @keyframes bouquetFloat {
+      0%, 100% {
+        transform: translate(-50%, -28%) translateY(0);
+      }
+      50% {
+        transform: translate(-50%, -28%) translateY(-18px);
+      }
+    }
+
+    @keyframes bouquetSway {
+      0%, 100% {
+        transform: translateX(-50%) rotate(-2deg) scale(1);
+      }
+      50% {
+        transform: translateX(-50%) rotate(3deg) scale(1.025);
+      }
+    }
+
+    @keyframes stemSway {
+      0%, 100% {
+        transform: rotate(var(--r)) translateY(0);
+      }
+      50% {
+        transform: rotate(calc(var(--r) * -1)) translateY(6px);
+      }
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translate3d(0, -60px, 0) rotate(var(--rot));
+      }
+      100% {
+        transform: translate3d(var(--x), 110vh, 0) rotate(calc(var(--rot) + 320deg));
+      }
+    }
+
+    @keyframes hint {
+      0%, 100% {
+        transform: translateX(-50%) translateY(0);
+        opacity: 0.55;
+      }
+      50% {
+        transform: translateX(-50%) translateY(8px);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 900px) {
+      header {
+        height: 76px;
+      }
+
+      .mobile-btn {
+        display: grid;
+        place-items: center;
+      }
+
+      nav {
+        position: fixed;
+        left: 24px;
+        right: 24px;
+        top: 86px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 18px;
+        border-radius: 18px;
+        background: rgba(255, 248, 247, 0.96);
+        box-shadow: var(--shadow);
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      nav a {
+        padding: 14px 10px;
+      }
+
+      .nav-icons {
+        display: none;
+      }
+
+      .logo {
+        font-size: 1.35rem;
+      }
+
+      .hero {
+        padding-top: 110px;
+      }
+
+      .btn {
+        margin-top: 52px;
+      }
+
+      .timeline::before {
+        left: 22px;
+      }
+
+      .story-card,
+      .story-card:nth-child(odd),
+      .story-card:nth-child(even) {
+        width: calc(100% - 48px);
+        margin-left: 48px;
+        text-align: left;
+      }
+
+      .story-card .dot,
+      .story-card:nth-child(odd) .dot,
+      .story-card:nth-child(even) .dot {
+        left: -52px;
+        right: auto;
+        width: 42px;
+        height: 42px;
+      }
+
+      .story-card .date {
+        position: static;
+        display: block;
+        margin-bottom: 14px;
+      }
+
+      .story-card p {
+        padding: 0;
+      }
+
+      .gallery-grid,
+      .reasons-grid,
+      .songs-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .songs-inner {
+        gap: 34px;
+      }
+
+      .record {
+        min-height: 300px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100% - 30px, 1280px);
+      }
+
+      section {
+        padding: 76px 0;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .hero-bouquet {
+        top: 59%;
+        width: 90vw;
+      }
+
+      .btn {
+        min-width: auto;
+        width: 82%;
+        padding: 18px 24px;
+      }
+
+      .story-card {
+        padding: 28px 24px;
+      }
+
+      .letter p {
+        font-size: 1.7rem;
+      }
+
+      .logo {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header id="header">
+    <div class="container nav-wrap">
+      <a href="#home" class="logo">Love you folety for ever</a>
+
+      <button class="mobile-btn" id="mobileBtn" aria-label="Open menu">☰</button>
+
+      <nav id="nav">
+        <a href="#story" class="active">Our Story</a>
+        <a href="#message">Message</a>
+      </nav>
+
+      <div class="nav-icons" aria-hidden="true">
+        <span>♡</span>
+        <span>♧</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="petals" id="petals"></div>
+
+      <div class="container hero-content">
+        <p class="eyebrow">Forever and Always</p>
+        <h1>To My Forever</h1>
+        <p>You are the light in my world and the bloom in my garden. This is a small collection of my love for you.</p>
+        <a href="#story" class="btn">Explore Our Journey</a>
+      </div>
+
+      <div class="hero-bouquet" aria-hidden="true">
+        <div class="real-bouquet"></div>
+        <div class="stem-pack">
+          <span style="--h: 260px; --r: -6deg"></span>
+          <span style="--h: 330px; --r: 4deg"></span>
+          <span style="--h: 285px; --r: -2deg"></span>
+          <span style="--h: 360px; --r: 5deg"></span>
+          <span style="--h: 310px; --r: -4deg"></span>
+          <span style="--h: 345px; --r: 3deg"></span>
+          <span style="--h: 275px; --r: 7deg"></span>
+        </div>
+        <div class="ribbon"></div>
+      </div>
+
+      <div class="scroll-hint">Scroll to Bloom <span>⌄</span></div>
+    </section>
+
+    <section id="story">
+      <div class="container">
+        <div class="section-title">
+          <h2>Our Love Story</h2>
+          <p>Every memory became a flower, and every flower became a reason to keep blooming together.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="story-card reveal">
+            <span class="dot">♡</span>
+            <span class="date">15/2/2022</span>
+            <h3>The First Date</h3>
+            <p>The first date I confessed my love to you was truly the best day of my life.</p>
+          </article>
+
+          <article class="story-card reveal">
+            <span class="dot">♥</span>
+            <span class="date">July 04, 2022</span>
+            <h3>Our First Date</h3>
+            <p>The first time we went out was the first time I saw you, and you were truly, truly beautiful and breathtakingly captivating..</p>
+          </article>
+
+         
+
+  
+
+    <section id="reasons">
+      <div class="container">
+        <div class="section-title">
+          <h2>Reasons Why I Love You</h2>
+          <p>Just a few of the infinite things that make you the most incredible person I've ever known.</p>
+        </div>
+
+        <div class="reasons-grid">
+          <article class="reason-card reveal">
+            <div class="icon">♡</div>
+            <h3>Your constant love</h3>
+            <p>Seriously, there's always support, and you're the one who supports the relationship the most. I always love you.</p>
+          </article>
+
+          <article class="reason-card reveal">
+            <div class="icon">✦</div>
+            <h3>Deal with me</h3>
+            <p>She's the person who knows best how to deal with me in all my moods, and she always supports me even though I can be harsh sometimes.</p>
+          </article>
+
+          <article class="reason-card reveal">
+            <div class="icon">✧</div>
+            <h3>Everything about you</h3>
+            <p>Honestly, everything about you is lovable. You're a beautiful, kind, and sensitive person. Everything about you is lovable.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="message" id="message">
+      <div class="container">
+        <article class="letter reveal">
+          <h2>My Dream...</h2>
+
+          <p>I want to spend the rest of my life with you; you're the one who gives my life meaning. May we be together in our home soon, God willing..</p>
+
+          <p>Despite all the problems we have and all the disruptions in our relationship, I want you, I need you by my side for the rest of my journey in life, and for us to be a happy family.</p>
+
+          <p>Finally, I want to tell you (I love you very much)</p>
+
+          <div class="signature">kerollos atef</div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Love you folety for ever</strong>
+    <span>Forever Falling • Forever Blooming • Forever Us</span>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    const nav = document.getElementById('nav');
+    const mobileBtn = document.getElementById('mobileBtn');
+    const links = [...document.querySelectorAll('nav a')];
+    const sections = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+
+    mobileBtn.addEventListener('click', () => {
+      nav.classList.toggle('open');
+      mobileBtn.textContent = nav.classList.contains('open') ? '×' : '☰';
+    });
+
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        mobileBtn.textContent = '☰';
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+
+      let current = 'story';
+
+      sections.forEach(section => {
+        const top = section.offsetTop - 130;
+        if (window.scrollY >= top) current = section.id;
+      });
+
+      links.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll('.reveal').forEach(item => revealObserver.observe(item));
+
+    function createPetals() {
+      const petalsContainer = document.getElementById('petals');
+      const petalsCount = 26;
+
+      for (let i = 0; i < petalsCount; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'petal';
+        petal.style.left = `${Math.random() * 100}%`;
+        petal.style.setProperty('--s', `${Math.random() * 16 + 9}px`);
+        petal.style.setProperty('--d', `${Math.random() * 9 + 8}s`);
+        petal.style.setProperty('--delay', `${Math.random() * -12}s`);
+        petal.style.setProperty('--x', `${(Math.random() - 0.5) * 260}px`);
+        petal.style.setProperty('--rot', `${Math.random() * 360}deg`);
+        petal.style.setProperty('--o', `${Math.random() * 0.35 + 0.35}`);
+        petalsContainer.appendChild(petal);
+      }
+    }
+
+    createPetals();
+  </script>
+</body>
+</html>
